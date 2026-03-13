@@ -1,124 +1,73 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // NoteHarbor Brand Colors — Warm Amber Palette
-  static const Color primary = Color(0xFFF59E0B);
-  static const Color primaryDark = Color(0xFFD97706);
-  static const Color secondary = Color(0xFFEF4444);
-  static const Color accent = Color(0xFF10B981);
-  static const Color surface = Color(0xFFFFFDF7);
-  static const Color cardBg = Color(0xFFFFFFFF);
-  static const Color textPrimary = Color(0xFF1F2937);
-  static const Color textSecondary = Color(0xFF6B7280);
-  static const Color divider = Color(0xFFF3F0EA);
+  static const Color primary = Color(0xFF2C3A47);
+  static const Color secondary = Color(0xFFC0794E);
+  static const Color accent = Color(0xFF7FB285);
+  static const Color surface = Color(0xFFF9F7F4);
+  static const Color cardBg = Colors.white;
+  static const Color textPrimary = Color(0xFF1A1E23);
+  static const Color textSecondary = Color(0xFF8A8880);
+  static const Color divider = Color(0xFFEDE9E3);
 
   static BoxShadow get cardShadow => BoxShadow(
-        color: const Color(0xFF000000).withOpacity(0.06),
-        blurRadius: 12,
-        offset: const Offset(0, 4),
-      );
+    color: const Color(0xFF000000).withOpacity(0.05),
+    blurRadius: 12,
+    offset: const Offset(0, 4),
+  );
 
-  // Note color options
   static const List<Color> noteColors = [
-    Color(0xFFFFFDF7), // default cream
-    Color(0xFFFEF3C7), // amber light
-    Color(0xFFDCFCE7), // green light
-    Color(0xFFDBEAFE), // blue light
-    Color(0xFFFCE7F3), // pink light
-    Color(0xFFF3E8FF), // purple light
-    Color(0xFFFFEDD5), // orange light
-    Color(0xFFE0F2FE), // sky light
+    Color(0xFFF9F7F4),
+    Color(0xFFFEF3C7),
+    Color(0xFFDCFCE7),
+    Color(0xFFDBEAFE),
+    Color(0xFFFCE7F3),
+    Color(0xFFF3E8FF),
+    Color(0xFFFFEDD5),
+    Color(0xFFE0F2FE),
   ];
 
   static const List<Color> folderColors = [
-    Color(0xFFF59E0B),
-    Color(0xFFEF4444),
-    Color(0xFF10B981),
-    Color(0xFF3B82F6),
-    Color(0xFF8B5CF6),
-    Color(0xFFEC4899),
+    Color(0xFF2C3A47),
+    Color(0xFFC0794E),
+    Color(0xFF7FB285),
+    Color(0xFF5B8CB8),
+    Color(0xFF9B7EC8),
+    Color(0xFFD4687A),
   ];
 
   static ThemeData get lightTheme {
     final base = ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primary,
-        brightness: Brightness.light,
-        primary: primary,
-        secondary: secondary,
-        surface: surface,
-      ),
+      colorScheme: ColorScheme.fromSeed(seedColor: primary, surface: surface),
     );
     return base.copyWith(
       scaffoldBackgroundColor: surface,
-      textTheme: base.textTheme.copyWith(
-        displayLarge: TextStyle(
-            fontSize: 32, fontWeight: FontWeight.w900, color: textPrimary),
-        headlineMedium: TextStyle(
-            fontSize: 22, fontWeight: FontWeight.w700, color: textPrimary),
-        titleLarge: TextStyle(
-            fontSize: 18, fontWeight: FontWeight.w700, color: textPrimary),
-        titleMedium: TextStyle(
-            fontSize: 16, fontWeight: FontWeight.w600, color: textPrimary),
-        bodyLarge: TextStyle(
-            fontSize: 15, fontWeight: FontWeight.w400, color: textPrimary),
-        bodyMedium: TextStyle(
-            fontSize: 13, fontWeight: FontWeight.w400, color: textSecondary),
-        labelLarge: TextStyle(
-            fontSize: 14, fontWeight: FontWeight.w700, color: textPrimary),
-      ),
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: surface,
         elevation: 0,
         centerTitle: false,
-        iconTheme: const IconThemeData(color: textPrimary),
-        titleTextStyle: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w900,
-          color: textPrimary,
-        ),
+        iconTheme: IconThemeData(color: textPrimary),
+        titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: textPrimary),
       ),
-      cardTheme: CardTheme(
-        color: cardBg,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        elevation: 4,
-      ),
+      cardTheme: CardTheme(color: cardBg, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(backgroundColor: primary, foregroundColor: Colors.white, elevation: 4),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: cardBg,
-        selectedItemColor: primary,
-        unselectedItemColor: textSecondary,
-        type: BottomNavigationBarType.fixed,
-        elevation: 0,
-        showSelectedLabels: true,
-        showUnselectedLabels: true,
+        backgroundColor: cardBg, selectedItemColor: primary, unselectedItemColor: textSecondary,
+        type: BottomNavigationBarType.fixed, elevation: 0,
       ),
       chipTheme: ChipThemeData(
         backgroundColor: primary.withOpacity(0.08),
-        labelStyle:
-            TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+        labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         side: BorderSide.none,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: divider,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primary, width: 2),
-        ),
-        hintStyle: TextStyle(color: textSecondary, fontSize: 14),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        filled: true, fillColor: divider,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: primary, width: 2)),
+        hintStyle: const TextStyle(color: textSecondary, fontSize: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
     );
   }
