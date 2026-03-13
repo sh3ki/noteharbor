@@ -1,4 +1,4 @@
-package com.portfolio.noteharbor
+package com.noteharbor.app
 
 import io.flutter.embedding.android.FlutterActivity
 
