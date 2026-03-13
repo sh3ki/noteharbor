@@ -1,197 +1,136 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
 import 'main_navigation.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
-
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with TickerProviderStateMixin {
-  late AnimationController _logoController;
-  late AnimationController _textController;
+class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
+  late AnimationController _logoCtrl;
+  late AnimationController _pulseCtrl;
   late Animation<double> _logoScale;
   late Animation<double> _logoOpacity;
-  late Animation<double> _textOpacity;
-  late Animation<Offset> _textSlide;
+  late Animation<double> _pulse;
+  late Animation<Offset> _logoSlide;
 
   @override
   void initState() {
     super.initState();
-
-    _logoController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 800));
-    _textController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 600));
-
-    _logoScale = Tween<double>(begin: 0.5, end: 1.0).animate(
-        CurvedAnimation(parent: _logoController, curve: Curves.easeOutBack));
+    _logoCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+    _pulseCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
+    _logoScale = Tween<double>(begin: 0.76, end: 1).animate(
+      CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOutBack),
+    );
     _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(parent: _logoController, curve: Curves.easeIn));
-
-    _textOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-        CurvedAnimation(parent: _textController, curve: Curves.easeIn));
-    _textSlide = Tween<Offset>(
-            begin: const Offset(0, 0.3), end: Offset.zero)
-        .animate(CurvedAnimation(
-            parent: _textController, curve: Curves.easeOutCubic));
-
-    _logoController.forward();
-    Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) _textController.forward();
-    });
+      CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOut),
+    );
+    _pulse = Tween<double>(begin: 0.9, end: 1.06).animate(
+      CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut),
+    );
+    _logoSlide = Tween<Offset>(begin: const Offset(0, 0.12), end: Offset.zero).animate(
+      CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOutCubic),
+    );
+    _logoCtrl.forward();
+    _pulseCtrl.repeat(reverse: true);
     Future.delayed(const Duration(milliseconds: 2500), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => const MainNavigation(),
-            transitionDuration: const Duration(milliseconds: 500),
-            transitionsBuilder: (_, anim, __, child) =>
-                FadeTransition(opacity: anim, child: child),
-          ),
-        );
-      }
+      if (mounted) Navigator.pushReplacement(context, PageRouteBuilder(
+        pageBuilder: (_, __, ___) => const MainNavigation(),
+        transitionDuration: const Duration(milliseconds: 500),
+        transitionsBuilder: (_, anim, __, child) => FadeTransition(opacity: anim, child: child),
+      ));
     });
   }
 
   @override
   void dispose() {
-    _logoController.dispose();
-    _textController.dispose();
+    _logoCtrl.dispose();
+    _pulseCtrl.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
+      body: DecoratedBox(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
             colors: [
-              Color(0xFFFFFDF7),
-              Color(0xFFFFF8E1),
-              Color(0xFFFFF3E0),
+              Color.fromARGB(255, 153, 165, 178),
+              Color.fromARGB(255, 217, 220, 222),
+              Color.fromARGB(255, 167, 202, 233),
             ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
           ),
         ),
         child: Stack(
           children: [
-            // Decorative circles
             Positioned(
-              top: -60,
+              top: -80,
               right: -60,
-              child: Container(
-                width: 200,
-                height: 200,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppTheme.primary.withOpacity(0.08),
-                ),
+              child: ScaleTransition(
+                scale: _pulse,
+                child: _glowCircle(const Color(0x55C0794E), 240),
               ),
             ),
             Positioned(
-              bottom: -80,
-              left: -40,
-              child: Container(
-                width: 240,
-                height: 240,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppTheme.secondary.withOpacity(0.06),
-                ),
+              bottom: -100,
+              left: -70,
+              child: ScaleTransition(
+                scale: _pulse,
+                child: _glowCircle(const Color(0x337FB285), 280),
               ),
             ),
-            // Main content
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ScaleTransition(
-                    scale: _logoScale,
-                    child: FadeTransition(
-                      opacity: _logoOpacity,
-                      child: const AppLogo(size: 80, showText: false),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  FadeTransition(
-                    opacity: _textOpacity,
-                    child: SlideTransition(
-                      position: _textSlide,
+            SafeArea(
+              child: Center(
+                child: SlideTransition(
+                  position: _logoSlide,
+                  child: FadeTransition(
+                    opacity: _logoOpacity,
+                    child: ScaleTransition(
+                      scale: _logoScale,
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const AppLogo(size: 0, showText: false),
-                          RichText(
-                            text: const TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: 'Note',
-                                  style: TextStyle(
-                                    fontFamily: 'Lato',
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 36,
-                                    color: AppTheme.textPrimary,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text: 'Harbor',
-                                  style: TextStyle(
-                                    fontFamily: 'Lato',
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 36,
-                                    color: AppTheme.primary,
-                                  ),
-                                ),
-                              ],
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.08),
+                              borderRadius: BorderRadius.circular(24),
+                              border: Border.all(color: Colors.white.withOpacity(0.2)),
+                            ),
+                            child: const AppLogo(height: 44),
+                          ),
+                          const SizedBox(height: 20),
+                          const Text(
+                            'Anchor your ideas',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 10),
                           const Text(
-                            'Your ideas, beautifully anchored',
-                            style: TextStyle(
-                              fontFamily: 'Lato',
-                              fontSize: 15,
-                              color: AppTheme.textSecondary,
-                              letterSpacing: 0.3,
+                            'Notes, folders, and focus in one harbor.',
+                            style: TextStyle(color: Color(0xFFE5EBF0), fontSize: 13),
+                          ),
+                          const SizedBox(height: 26),
+                          SizedBox(
+                            width: 180,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: const LinearProgressIndicator(
+                                minHeight: 6,
+                                color: Color(0xFFC0794E),
+                                backgroundColor: Color(0x55FFFFFF),
+                              ),
                             ),
                           ),
                         ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Bottom loading dots
-            Positioned(
-              bottom: 60,
-              left: 0,
-              right: 0,
-              child: FadeTransition(
-                opacity: _textOpacity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    3,
-                    (i) => AnimatedBuilder(
-                      animation: _textController,
-                      builder: (_, __) => Container(
-                        width: 8,
-                        height: 8,
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: i == 2
-                              ? AppTheme.primary
-                              : AppTheme.primary.withOpacity(0.3 + i * 0.2),
-                        ),
                       ),
                     ),
                   ),
@@ -201,6 +140,14 @@ class _SplashScreenState extends State<SplashScreen>
           ],
         ),
       ),
+    );
+  }
+
+  Widget _glowCircle(Color color, double size) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }
